@@ -1,0 +1,366 @@
+@import "tailwindcss";
+
+@plugin "tailwindcss-animate";
+
+@theme inline {
+  --color-background: var(--th-bg);
+  --color-foreground: var(--th-text);
+  --font-sans: 'Iosevka Nerd Font', 'Iosevka_Nerd_Font', 'Iosevka', monospace;
+  --font-serif: 'Iosevka Nerd Font', 'Iosevka_Nerd_Font', 'Iosevka', monospace;
+  --font-mono: 'Iosevka Nerd Font', 'Iosevka_Nerd_Font', 'Iosevka', monospace;
+  --font-doto: 'Iosevka Nerd Font', 'Iosevka_Nerd_Font', 'Iosevka', monospace;
+  --color-sidebar-ring: var(--th-accent);
+  --color-sidebar-border: var(--th-border);
+  --color-sidebar-accent-foreground: var(--th-bg);
+  --color-sidebar-accent: var(--th-accent);
+  --color-sidebar-primary-foreground: var(--th-bg);
+  --color-sidebar-primary: var(--th-accent);
+  --color-sidebar-foreground: var(--th-text);
+  --color-sidebar: var(--th-surface);
+  --color-ring: var(--th-accent);
+  --color-input: var(--th-border-subtle);
+  --color-border: var(--th-border);
+  --color-destructive-foreground: var(--th-bg);
+  --color-destructive: var(--th-red);
+  --color-accent-foreground: var(--th-bg);
+  --color-accent: var(--th-cyan);
+  --color-muted-foreground: var(--th-text-dim);
+  --color-muted: var(--th-surface-alt);
+  --color-secondary-foreground: var(--th-text-muted);
+  --color-secondary: var(--th-surface-alt);
+  --color-primary-foreground: var(--th-bg);
+  --color-primary: var(--th-accent);
+  --color-popover-foreground: var(--th-text);
+  --color-popover: var(--th-surface);
+  --color-card-foreground: var(--th-text);
+  --color-card: var(--th-surface);
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+  --radius-xl: 8px;
+}
+
+:root {
+  /* Dynamic theming defaults — Everforest Dark (default) — single source, all components use --th-* */
+  --th-bg: #272e33;
+  --th-surface: #2e383c;
+  --th-surface-alt: #374145;
+  --th-border: #4a555b;
+  --th-border-subtle: #374145;
+  --th-text: #d3c6aa;
+  --th-text-muted: #9da9a0;
+  --th-text-dim: #5c6a72;
+  --th-accent: #7fbbb3;
+  --th-cyan: #83c092;
+  --th-purple: #d699b6;
+  --th-green: #a7c080;
+  --th-yellow: #dbbc7f;
+  --th-red: #e67e80;
+  --th-dot: #374145;
+  --th-shadow: #1a2124;
+
+  /* Aliases for Tailwind/shadcn (unified — reflect --th-*) */
+  --background: var(--th-bg);
+  --foreground: var(--th-text);
+  --card: var(--th-surface);
+  --card-foreground: var(--th-text);
+  --popover: var(--th-surface);
+  --popover-foreground: var(--th-text);
+  --primary: var(--th-accent);
+  --primary-foreground: var(--th-bg);
+  --secondary: var(--th-surface-alt);
+  --secondary-foreground: var(--th-text-muted);
+  --muted: var(--th-surface-alt);
+  --muted-foreground: var(--th-text-dim);
+  --accent: var(--th-cyan);
+  --accent-foreground: var(--th-bg);
+  --destructive: var(--th-red);
+  --destructive-foreground: var(--th-bg);
+  --border: var(--th-border);
+  --input: var(--th-border-subtle);
+  --ring: var(--th-accent);
+  --radius: 4px;
+
+  /* TokyoNight Color Tokens */
+  --mauve: var(--th-purple);
+  --red: var(--th-red);
+  --maroon: var(--th-red);
+  --peach: #ff9e64;
+  --yellow: var(--th-yellow);
+  --green: var(--th-green);
+  --teal: var(--th-cyan);
+  --sky: var(--th-cyan);
+  --sapphire: var(--th-accent);
+  --blue: var(--th-accent);
+  --lavender: #b4f9f8;
+  --rosewater: var(--th-text);
+  --flamingo: #ff9e64;
+  --pink: var(--th-purple);
+}
+
+/* CSS Custom Properties for dynamic theming — defaults to TokyoNight Storm */
+/* Fluid color transitions are applied globally here so theme switches animate smoothly */
+*, ::before, ::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--th-bg);
+  color: var(--th-text);
+  font-family: 'Iosevka Nerd Font', 'Iosevka_Nerd_Font', 'Iosevka', monospace !important;
+  font-size: 16.4px;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+@media (min-width: 640px) {
+  html {
+    font-size: 16.93px;
+  }
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 17.99px;
+  }
+}
+
+@media (min-width: 1024px) {
+  html {
+    font-size: 18.52px;
+  }
+}
+
+body {
+  background-color: transparent;
+  color: var(--th-text);
+  font-family: 'Iosevka Nerd Font', 'Iosevka_Nerd_Font', 'Iosevka', monospace !important;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+body::before {
+  display: none !important;
+}
+
+/* ============================================================
+   Y2K Flat Terminal Cards
+   All colors use --th-* vars so theme switching works globally.
+   transition ensures smooth color swaps when theme changes.
+   ============================================================ */
+.terminal-card {
+  background-color: var(--th-surface);
+  border: 1px solid var(--th-border);
+  box-shadow: 3px 3px 0px var(--th-shadow);
+  border-radius: 4px;
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  transition: background-color 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+.terminal-card-header {
+  background-color: var(--th-surface-alt);
+  border-bottom: 1px solid var(--th-border);
+  padding: 0.55rem 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  transition: background-color 0.4s ease, border-color 0.4s ease;
+}
+
+.terminal-card-title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--th-accent);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: 'Iosevka Nerd Font', 'Iosevka_Nerd_Font', 'Iosevka', monospace;
+  transition: color 0.4s ease;
+}
+
+.terminal-card-content {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* Flat Terminal Buttons */
+.terminal-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--th-surface-alt);
+  border: 1px solid var(--th-border);
+  box-shadow: 2px 2px 0px var(--th-shadow);
+  border-radius: 4px;
+  color: var(--th-text);
+  padding: 0.4rem 0.75rem;
+  font-size: 0.85rem;
+  font-family: 'Iosevka Nerd Font', 'Iosevka_Nerd_Font', 'Iosevka', monospace;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.4s ease;
+}
+
+.terminal-button:hover {
+  background-color: var(--th-surface);
+  border-color: var(--th-accent);
+  color: var(--th-cyan);
+}
+
+.terminal-button:active {
+  box-shadow: 0px 0px 0px var(--th-shadow);
+  transform: translate(1px, 1px);
+}
+
+/* Flat Terminal Icon Tiles */
+.terminal-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--th-surface-alt);
+  border: 1px solid var(--th-border);
+  box-shadow: 2px 2px 0px var(--th-shadow);
+  border-radius: 4px;
+  width: 3.5rem;
+  height: 3.5rem;
+  transition: background-color 0.4s ease, border-color 0.4s ease;
+}
+
+.terminal-icon:hover {
+  border-color: var(--th-accent);
+  background-color: var(--th-surface);
+}
+
+/* Markdown Styling */
+.prose {
+  color: var(--th-text-muted);
+  max-width: none;
+  font-family: 'Iosevka Nerd Font', 'Iosevka_Nerd_Font', 'Iosevka', monospace !important;
+  transition: color 0.4s ease;
+}
+
+.prose p {
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
+  line-height: 1.65;
+}
+
+.prose ul {
+  list-style: none;
+  padding-left: 0;
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.prose li {
+  position: relative;
+  padding-left: 1.35rem;
+  margin-bottom: 0.5rem;
+  line-height: 1.6;
+}
+
+.prose li::before {
+  content: "❯";
+  position: absolute;
+  left: 0;
+  color: var(--th-cyan);
+  font-weight: bold;
+}
+
+.prose a {
+  color: var(--th-accent);
+  text-decoration: none;
+  border-bottom: 1px dashed var(--th-accent);
+}
+
+.prose a:hover {
+  color: var(--th-cyan);
+  border-bottom: 1px solid var(--th-cyan);
+  background-color: color-mix(in srgb, var(--th-accent) 15%, transparent);
+}
+
+.prose strong {
+  color: var(--th-purple);
+  font-weight: 700;
+}
+
+/* Scrollbar — hidden but scroll remains (overlay, no layout shift) */
+html {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+body {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+/* Contributions grid draw-in: cells pop in left to right on load.
+   Delay is set inline per column from the component. */
+@keyframes contrib-cell-in {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.contrib-cell {
+  animation: contrib-cell-in 0.25s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contrib-cell {
+    animation: none;
+  }
+}
+
+/* Theme switch: sequenced dissolve. The outgoing snapshot fades and
+   softens first; the incoming one resolves from blur right behind it, so
+   the two never sit at full opacity on top of each other. */
+::view-transition-old(root) {
+  animation: theme-exit 0.25s ease-in both;
+}
+
+::view-transition-new(root) {
+  animation: theme-enter 0.4s ease-out 0.18s both;
+}
+
+@keyframes theme-exit {
+  to {
+    opacity: 0;
+    filter: blur(6px);
+    transform: scale(0.997);
+  }
+}
+
+@keyframes theme-enter {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+    transform: scale(1.003);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
+}
